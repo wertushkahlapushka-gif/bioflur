@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Фиолетовая биография</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0d001a 0%, #1a0033 50%, #330066 100%);
+            color: #f0e6ff;
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-top: 20px;
+            animation: fadeIn 1.5s ease-out;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            color: #c77dff;
+            text-shadow: 0 0 10px rgba(199, 125, 255, 0.5);
+        }
+        
+        .tagline {
+            font-size: 1.2rem;
+            color: #e0aaff;
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+        
+        .bio-section {
+            background: rgba(45, 0, 90, 0.4);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid #5a189a;
+            animation: slideUp 1s ease-out;
+        }
+        
+        .bio-section h2 {
+            color: #c77dff;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .bio-section h2 i {
+            color: #9d4edd;
+        }
+        
+        .bio-text {
+            font-size: 1.1rem;
+            color: #f5f0ff;
+        }
+        
+        .buttons-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 50px;
+            animation: fadeIn 2s ease-out;
+        }
+        
+        .btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 160px;
+            height: 160px;
+            background: rgba(90, 24, 154, 0.3);
+            border-radius: 20px;
+            text-decoration: none;
+            color: #f0e6ff;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            border: 2px solid transparent;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transform: translateX(-100%);
+        }
+        
+        .btn:hover::before {
+            transform: translateX(100%);
+            transition: transform 0.6s;
+        }
+        
+        .btn:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+            border-color: #9d4edd;
+        }
+        
+        .btn-icon {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            color: #c77dff;
+            transition: transform 0.4s;
+        }
+        
+        .btn:hover .btn-icon {
+            transform: scale(1.2) rotate(5deg);
+        }
+        
+        .btn-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #e0aaff;
+        }
+        
+        .btn-description {
+            font-size: 0.85rem;
+            margin-top: 5px;
+            color: #d0b7ff;
+            opacity: 0.8;
+        }
+        
+        /* Индивидуальные цвета для кнопок */
+        .btn-youtube {
+            background: linear-gradient(135deg, rgba(157, 78, 221, 0.2), rgba(199, 125, 255, 0.1));
+        }
+        
+        .btn-youtube:hover {
+            background: linear-gradient(135deg, rgba(157, 78, 221, 0.4), rgba(199, 125, 255, 0.3));
+            box-shadow: 0 15px 30px rgba(255, 0, 0, 0.2);
+        }
+        
+        .btn-messages {
+            background: linear-gradient(135deg, rgba(120, 81, 169, 0.2), rgba(160, 120, 200, 0.1));
+        }
+        
+        .btn-messages:hover {
+            background: linear-gradient(135deg, rgba(120, 81, 169, 0.4), rgba(160, 120, 200, 0.3));
+            box-shadow: 0 15px 30px rgba(0, 100, 255, 0.2);
+        }
+        
+        .btn-telegram {
+            background: linear-gradient(135deg, rgba(86, 61, 124, 0.2), rgba(130, 90, 180, 0.1));
+        }
+        
+        .btn-telegram:hover {
+            background: linear-gradient(135deg, rgba(86, 61, 124, 0.4), rgba(130, 90, 180, 0.3));
+            box-shadow: 0 15px 30px rgba(0, 150, 255, 0.2);
+        }
+        
+        .btn-reputation {
+            background: linear-gradient(135deg, rgba(110, 50, 180, 0.2), rgba(150, 100, 220, 0.1));
+        }
+        
+        .btn-reputation:hover {
+            background: linear-gradient(135deg, rgba(110, 50, 180, 0.4), rgba(150, 100, 220, 0.3));
+            box-shadow: 0 15px 30px rgba(180, 0, 255, 0.2);
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 60px;
+            padding: 20px;
+            color: #b19cd9;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(157, 78, 221, 0.3);
+        }
+        
+        /* Анимации */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideUp {
+            from { 
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .buttons-container {
+                gap: 15px;
+            }
+            
+            .btn {
+                width: 140px;
+                height: 140px;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .bio-section {
+                padding: 20px;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .buttons-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 90%;
+                max-width: 300px;
+                height: 100px;
+                flex-direction: row;
+                justify-content: flex-start;
+                padding: 0 20px;
+                gap: 20px;
+            }
+            
+            .btn-icon {
+                margin-bottom: 0;
+                font-size: 2rem;
+            }
+            
+            .btn-text {
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Flur Minecraft</h1>
+            <p class="tagline">Контент-Мейкер, стример</p>
+        </header>
+        
+        <section class="bio-section">
+            <h2><i class="fas fa-user-circle"></i> Обо мне</h2>
+            <div class="bio-text">
+                <p>Привет! Меня зовут Степан, начинающий контент-мейкер, также являюсь гарантированным лицом, с нулевым процентом от сделки.</p>
+                
+                <p style="margin-top: 15px;">Из игр в которые я играю, являются Minecraft(все версии и все сервера, даже лицензионные) и иногда с друзьями в Roblox.</p>
+                
+                <p style="margin-top: 15px;">Помимо основной деятельности, я увлекаюсь велосипедами, или же фри райдом, и нескилькими дисциплинами: Downhill, Street, Dirt, Slopestyle.</p>
+                
+                <p style="margin-top: 15px;">Если вам интересно следить за тем, как я развиваюсь, то ссылки на Ютуб Канал и Телеграм канал ниже. На этом все, спасибо за внимание.</p>
+            </div>
+        </section>
+        
+        <div class="buttons-container">
+            <a href="https://youtube.com/channel/UC6KiyAawm0NMUCC_iV8FZ-A?si=9flSvkUk6Sgd7fWT" target="_blank" class="btn btn-youtube">
+                <i class="fab fa-youtube btn-icon"></i>
+                <div class="btn-text">
+                    <div class="btn-title">Ютуб канал</div>
+                    <div class="btn-description">36 подписчиков</div>
+                </div>
+            </a>
+            
+            <a href="https://t.me/RuinMySelf" target="_blank" class="btn btn-messages">
+                <i class="fas fa-envelope btn-icon"></i>
+                <div class="btn-text">
+                    <div class="btn-title">Личные сообщения</div>
+                    <div class="btn-description">Для сотрудничества</div>
+                </div>
+            </a>
+            
+            <a href="https://t.me/kladflura" target="_blank" class="btn btn-telegram">
+                <i class="fab fa-telegram btn-icon"></i>
+                <div class="btn-text">
+                    <div class="btn-title">Телеграм канал</div>
+                    <div class="btn-description">Эксклюзивный контент</div>
+                </div>
+            </a>
+            
+            <a href="https://t.me/repflur" target="_blank" class="btn btn-reputation">
+                <i class="fas fa-star btn-icon"></i>
+                <div class="btn-text">
+                    <div class="btn-title">Репутация</div>
+                    <div class="btn-description">Отзывы и рекомендации</div>
+                </div>
+            </a>
+        </div>
+        
+        <footer>
+            <p>© 2025 Flur Minecraft. Все права защищены.</p>
+            <p style="margin-top: 5px;">Сайт-биография</p>
+        </footer>
+    </div>
+
+    <script>
+        // Добавляем дополнительные эффекты при наведении на кнопки
+        document.querySelectorAll('.btn').forEach(button => {
+            button.addEventListener('mouseenter', function() {
+                // Добавляем небольшой звуковой эффект (необязательно)
+                const audio = new Audio('data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEAQB8AAEAfAAABAAgAZGF0YQ');
+                audio.volume = 0.1;
+                audio.play().catch(e => console.log("Аудио не воспроизводится автоматически"));
+            });
+            
+            // Анимация клика
+            button.addEventListener('click', function(e) {
+                // Показываем анимацию нажатия
+                this.style.transform = 'translateY(-5px) scale(0.98)';
+                
+                setTimeout(() => {
+                    this.style.transform = 'translateY(-10px)';
+                }, 150);
+            });
+        });
+        
+        // Анимация появления элементов при загрузке страницы
+        document.addEventListener('DOMContentLoaded', function() {
+            const elements = document.querySelectorAll('.bio-section, .btn');
+            
+            elements.forEach((element, index) => {
+                setTimeout(() => {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }, index * 150);
+            });
+        });
+        
+        // Изначально скрываем элементы для анимации появления
+        document.querySelectorAll('.bio-section, .btn').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.8s, transform 0.8s';
+        });
+    </script>
+</body>
+</html>
